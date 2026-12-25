@@ -14,6 +14,7 @@ button.on{background:#16223a;color:#fff}
 button:focus-visible{outline:3px solid #e0952b}
 #top{top:10px;left:10px;right:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #top h1{font-size:16px;margin-right:auto;line-height:1.2}
+#top h1 .brand{display:inline-block;color:#39ff14;background:#0b1430;padding:3px 9px;border-radius:8px;text-shadow:0 0 6px #39ff14,0 0 12px rgba(57,255,20,.6)}
 #top h1 small{display:block;font-size:11px;font-weight:400;opacity:.7}
 #list{top:76px;left:10px;width:190px;padding:8px;display:flex;flex-direction:column;gap:4px}
 #list button{text-align:left}
@@ -335,7 +336,7 @@ function focus(id){
  fly={t:new THREE.Vector3(x,h/2,z),p:new THREE.Vector3(x+r*.55,h+r*.6,z+r*.75)};
 }
 function render(){
- $('title').innerHTML=`SARAYA MFG. (Thailand)<small>${t('โรงงาน 3 มิติ ในฤดูหนาวสมมติ','A 3D factory in an imaginary winter')}</small>`;
+ $('title').innerHTML=`<span class="brand">SARAYA MFG. (Thailand)</span><small>${t('โรงงาน 3 มิติ ในฤดูหนาวสมมติ','A 3D factory in an imaginary winter')}</small>`;
  $('bExplore').textContent=t('สำรวจ','Explore'); $('bTour').textContent=t('ทัวร์','Tour');
  $('bSanta').textContent=t('🦌 ตามซานต้า','🦌 Follow Santa'); $('bCredit').textContent=t('เครดิต','Credits'); $('bLang').textContent=lang?'ไทย':'EN';
  $('bExplore').className=tour<0?'on':''; $('bTour').className=tour>=0?'on':''; $('bSanta').className=follow?'on':'';
@@ -353,7 +354,7 @@ function render(){
 function select(id){tour=-1;sel=id;focus(id);render();}
 function step(i){tour=i;sel=TOUR[i][0];focus(sel);render();}
 function roll(){
- const r=$('roll'); r.firstElementChild.innerHTML=`<p>— END CREDIT —</p><p>SARAYA Winter 3D</p><p>${t('สร้างสรรค์โดย','Created by')}<b>Sitthitas</b></p><p>${t('โมเดลและแอนิเมชันสร้างด้วย AI (Claude)','Model and animation built with AI (Claude)')}</p><p>${t('ผังอาคารเป็นค่าสมมติ','The layout is invented')}</p><p><b>Merry Christmas 🎄</b>${t('และสวัสดีปีใหม่ 2027','Happy New Year 2027')}</p>`;
+ const r=$('roll'); r.firstElementChild.innerHTML=`<p>— END CREDIT —</p><p>SARAYA Winter 3D</p><p>${t('สร้างสรรค์โดย','Created by')}<b>Sitthitas</b></p><p>${t('ผังอาคารเป็นค่าสมมติ','The layout is invented')}</p><p><b>Merry Christmas 🎄</b>Happy New Year 2027</p>`;
  r.classList.remove('show'); void r.offsetWidth; r.classList.add('show');
 }
 $('roll').onclick=()=>$('roll').classList.remove('show');
